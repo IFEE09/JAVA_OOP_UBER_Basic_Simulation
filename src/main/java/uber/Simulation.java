@@ -47,7 +47,7 @@ public class Simulation {
     private final Deque<Trip> inProgress = new ArrayDeque<>();
     private int completed;
     private int withoutCar;
-    private BigDecimal income = BigDecimal.ZERO;
+    private BigDecimal income = new BigDecimal("0.00");
 
     public Simulation(RandomGenerator random, Clock clock, PrintStream out) {
         this.random = random;

@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import uber.account.Driver;
@@ -52,7 +53,7 @@ class TripTest {
     @Test
     void laTarifaSumaDistanciaYTiempoYRespetaElMinimo() {
         Fare perKm = new Fare("10", "2", "0", "5");
-        BigDecimal expected = BigDecimal.valueOf(10 + 2 * route.distanceKm()).setScale(2, java.math.RoundingMode.HALF_UP);
+        BigDecimal expected = BigDecimal.valueOf(10 + 2 * route.distanceKm()).setScale(2, RoundingMode.HALF_UP);
         assertEquals(expected, perKm.priceOf(route));
         assertEquals(new BigDecimal("500.00"), new Fare("10", "2", "0", "500").priceOf(route));
     }
@@ -109,7 +110,7 @@ class TripTest {
         assertThrows(PaymentRejectedException.class, trip::complete);
         assertEquals(TripStatus.IN_PROGRESS, trip.getStatus());
         assertFalse(near.isAvailable());
-        assertEquals(BigDecimal.ZERO, near.getDriver().getEarnings());
+        assertEquals(new BigDecimal("0.00"), near.getDriver().getEarnings());
 
         user.setPayment(new Cash());
         trip.complete();

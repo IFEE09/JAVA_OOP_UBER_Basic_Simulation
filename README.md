@@ -3,8 +3,29 @@
 Simulación en consola de una app de viajes, hecha para practicar **programación orientada a objetos**: herencia, clases abstractas, polimorfismo, encapsulamiento y composición. **Java 21**, Maven y JUnit, sin otras dependencias.
 
 ```
-$ java -jar target/uber-simulation.jar 6 3
-SALIDA
+$ java -jar target/uber-simulation.jar 5 2
+#1 Diego Uc pidió UberPool para 1: Paseo de Montejo → Altabrisa, 6.8 km
+   Lo lleva Elena Ku en Chevrolet Aveo (YUC-201)
+#2 Ana Pech pidió UberSUV para 3: Paseo de Montejo → Parque de las Américas, 1.6 km
+   Lo lleva Paty Dzul en Chevrolet Suburban (YUC-401)
+—  Sofía Tun pidió UberPool para 1: no hay auto libre
+#3 Sofía Tun pidió UberBlack para 3: Gran Museo del Mundo Maya → Paseo de Montejo, 7.8 km
+   Lo lleva Jorge May en Audi A4 (YUC-301)
+#1 terminado: $54.60 con Tarjeta •••• 4242
+#4 Ana Pech pidió UberX para 3: Parque de las Américas → Paseo de Montejo, 1.6 km
+   Lo lleva Rosa Canul en Nissan Versa (YUC-101)
+#2 terminado: $110.00 con Efectivo
+   Sofía Tun: Saldo insuficiente en PayPal. Paga en efectivo
+#3 terminado: $191.96 con Efectivo
+#4 terminado: $35.00 con Efectivo
+
+Viajes terminados: 4 · Sin auto: 1 · Total cobrado: $391.56
+Ganancias por conductor (75 %):
+  Rosa Canul  UberX     $26.25
+  Luis Chan   UberX     $0.00
+  Elena Ku    UberPool  $40.95
+  Jorge May   UberBlack $143.97
+  Paty Dzul   UberSUV   $82.50
 ```
 
 ## Qué simula

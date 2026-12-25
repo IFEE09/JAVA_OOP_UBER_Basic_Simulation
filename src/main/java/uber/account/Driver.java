@@ -7,7 +7,7 @@ import uber.Validate;
 public class Driver extends Account {
 
     private final String license;
-    private BigDecimal earnings = BigDecimal.ZERO;
+    private BigDecimal earnings = new BigDecimal("0.00");
 
     public Driver(String name, String email, String license) {
         super(name, email);
